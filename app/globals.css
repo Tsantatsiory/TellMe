@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap");
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Space Grotesk", sans-serif; --font-sans: "DM Sans", sans-serif;
+  --color-primary: #7C3AED; --color-accent: #EC4899; --color-highlight: #FACC15; --color-bg: #111118; --color-text: #F8FAFC;
+  --shadow-glow-primary: 0 0 32px rgb(124 58 237 / .30);
+}
+
+:root { color-scheme: dark; background: var(--color-bg); color: var(--color-text); }
+* { -webkit-tap-highlight-color: transparent; }
+body { min-height: 100dvh; background: radial-gradient(circle at 50% -20%, rgb(124 58 237 / .18), transparent 42rem), var(--color-bg); font-family: "DM Sans", sans-serif; }
+button, a, input, textarea { min-height: 44px; }
+button:active { transform: scale(.98); }
+::selection { color: var(--color-text); background: rgb(124 58 237 / .65); }
+@keyframes pop { 0% { opacity: 0; transform: scale(.85) translateY(8px) } 100% { opacity: 1; transform: scale(1) translateY(0) } }
+.animate-pop { animation: pop .35s cubic-bezier(.2,.8,.2,1) both; }

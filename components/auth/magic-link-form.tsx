@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import { createClient } from "@/lib/supabase/browser";
+
+export function MagicLinkForm() { const [email, setEmail] = useState(""); const [sent, setSent] = useState(false); const [error, setError] = useState(""); async function submit(event: React.FormEvent) { event.preventDefault(); const { error } = await createClient().auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/auth/callback` } }); if (error) setError(error.message); else setSent(true); } if (sent) return <p className="rounded-2xl bg-primary/15 p-4 text-text/80">Vérifie ta boîte mail : ton lien de connexion vient de partir.</p>; return <form onSubmit={submit} className="mt-8 space-y-3"><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="ton@email.com" className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 outline-none focus:border-primary"/><button className="w-full rounded-2xl bg-primary font-display font-bold shadow-glow-primary">Recevoir mon lien magique</button>{error && <p className="text-sm text-accent">{error}</p>}</form>; }
